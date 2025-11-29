@@ -1,0 +1,387 @@
+/* Iron Man Hologram Theme - NUCLEAR BORDER REMOVAL */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+    --holo-cyan: #00e5ff;
+    --holo-blue: #00b4d8;
+    --text-light: #e0f7ff;
+}
+
+/* ==================== BACKGROUND & FLOATING GRID ==================== */
+body, html {
+    background: linear-gradient(135deg, #0a1929 0%, #001220 50%, #000814 100%) !important;
+    background-attachment: fixed !important;
+    color: var(--text-light) !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* Floating grid layer 1 */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: 
+        linear-gradient(rgba(0, 229, 255, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+    animation: grid-float 25s ease-in-out infinite;
+}
+
+/* Floating grid layer 2 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: 
+        linear-gradient(rgba(0, 180, 216, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 180, 216, 0.08) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+    z-index: 0;
+    animation: grid-float-reverse 30s ease-in-out infinite;
+}
+
+@keyframes grid-float {
+    0%, 100% { 
+        opacity: 0.7;
+        transform: translateY(0);
+    }
+    50% { 
+        opacity: 1;
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes grid-float-reverse {
+    0%, 100% { 
+        opacity: 0.5;
+        transform: translateY(0);
+    }
+    50% { 
+        opacity: 0.8;
+        transform: translateY(20px);
+    }
+}
+
+/* ==================== ABSOLUTE BORDER DESTRUCTION ==================== */
+* {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+*::before,
+*::after {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ==================== TEXT COLORS ==================== */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--holo-cyan) !important;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.3) !important;
+    font-weight: 600 !important;
+}
+
+p, span, label, li, td, th, div {
+    color: var(--text-light) !important;
+}
+
+a {
+    color: var(--holo-blue) !important;
+    transition: all 0.2s ease !important;
+    text-decoration: none !important;
+}
+
+a:hover {
+    color: var(--holo-cyan) !important;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.5) !important;
+}
+
+/* ==================== INPUTS - WITH STYLING ==================== */
+input[type="text"],
+input[type="search"],
+input[type="url"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+    background: rgba(10, 25, 47, 0.6) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 8px !important;
+    color: var(--text-light) !important;
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    background: rgba(10, 25, 47, 0.8) !important;
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.3) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(224, 247, 255, 0.5) !important;
+}
+
+/* ==================== BUTTONS - WITH STYLING ==================== */
+button,
+input[type="button"],
+input[type="submit"],
+[role="button"],
+[type="button"] {
+    background: rgba(0, 180, 216, 0.3) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 8px !important;
+    color: var(--text-light) !important;
+    padding: 10px 18px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+[role="button"]:hover {
+    background: rgba(0, 229, 255, 0.4) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 20px rgba(0, 229, 255, 0.4) !important;
+}
+
+/* ==================== NAVBAR & HEADER - WITH STYLING ==================== */
+nav,
+header,
+[role="banner"],
+[class*="header"],
+[class*="navbar"],
+[class*="topbar"],
+[class*="top-bar"] {
+    background: rgba(5, 20, 40, 0.5) !important;
+    backdrop-filter: blur(20px) !important;
+    border-radius: 0 !important;
+}
+
+/* ==================== SIDEBAR - WITH STYLING ==================== */
+aside,
+[class*="sidebar"],
+[class*="side-bar"],
+[class*="drawer"],
+[class*="nav-menu"] {
+    background: rgba(5, 20, 40, 0.6) !important;
+    backdrop-filter: blur(20px) !important;
+}
+
+/* ==================== SCROLLBARS ==================== */
+::-webkit-scrollbar {
+    width: 12px !important;
+    height: 12px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(10, 25, 47, 0.3) !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(0, 229, 255, 0.6), rgba(0, 180, 216, 0.6)) !important;
+    border-radius: 6px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--holo-cyan), var(--holo-blue)) !important;
+}
+
+/* ==================== SELECTION ==================== */
+::selection {
+    background: rgba(0, 229, 255, 0.3) !important;
+    color: #ffffff !important;
+}
+
+/* ==================== TABS ==================== */
+[role="tab"],
+[class*="tab"] {
+    background: rgba(10, 25, 47, 0.4) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 8px 8px 0 0 !important;
+    color: rgba(224, 247, 255, 0.7) !important;
+    padding: 10px 18px !important;
+}
+
+[role="tab"][aria-selected="true"],
+[class*="tab"][class*="active"] {
+    background: rgba(0, 180, 216, 0.4) !important;
+    color: var(--holo-cyan) !important;
+}
+
+/* ==================== DROPDOWN MENUS ==================== */
+[role="menu"],
+[class*="menu"],
+[class*="dropdown"],
+select option {
+    background: rgba(10, 25, 47, 0.95) !important;
+    backdrop-filter: blur(20px) !important;
+    border-radius: 8px !important;
+}
+
+[role="menuitem"],
+[class*="menu-item"],
+option {
+    background: transparent !important;
+    color: var(--text-light) !important;
+    padding: 10px 16px !important;
+    transition: all 0.2s ease !important;
+}
+
+[role="menuitem"]:hover,
+[class*="menu-item"]:hover,
+option:hover {
+    background: rgba(0, 229, 255, 0.2) !important;
+    color: var(--holo-cyan) !important;
+}
+
+/* ==================== CODE BLOCKS ==================== */
+code, pre {
+    background: rgba(0, 10, 20, 0.7) !important;
+    border-radius: 6px !important;
+    color: var(--holo-blue) !important;
+    font-family: 'Courier New', monospace !important;
+}
+
+pre {
+    padding: 16px !important;
+}
+
+code {
+    padding: 3px 8px !important;
+}
+
+/* ==================== CHECKBOXES & RADIO ==================== */
+input[type="checkbox"],
+input[type="radio"] {
+    appearance: none !important;
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 4px !important;
+    background: rgba(10, 25, 47, 0.6) !important;
+    cursor: pointer !important;
+    position: relative !important;
+}
+
+input[type="radio"] {
+    border-radius: 50% !important;
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    background: var(--holo-cyan) !important;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.6) !important;
+}
+
+input[type="checkbox"]:checked::after {
+    content: '✓' !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    color: #000 !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+}
+
+/* ==================== IMAGES ==================== */
+img {
+    transition: all 0.3s ease !important;
+}
+
+/* ==================== CHROME SPECIFIC ==================== */
+[role="toolbar"] {
+    background: rgba(5, 20, 40, 0.9) !important;
+    backdrop-filter: blur(20px) !important;
+}
+
+/* ==================== MODAL/DIALOG ==================== */
+[role="dialog"],
+[class*="modal"] {
+    background: rgba(10, 25, 47, 0.95) !important;
+    backdrop-filter: blur(30px) !important;
+    border-radius: 12px !important;
+}
+
+/* ==================== GOOGLE SEARCH SPECIFIC OVERRIDES ==================== */
+/* Remove borders from search results */
+.g,
+.Ww4FFb,
+.vk_bk,
+.kp-blk,
+.related-question-pair,
+.ULSxyf,
+.GyAeWb,
+.MjjYud,
+[jsname] {
+    background: transparent !important;
+}
+
+/* Remove image result boxes */
+.ivg-i,
+.islrc,
+.isv-r,
+.wXeWr,
+.islib,
+[data-ri],
+[data-id],
+.eA0Zlc,
+.wXeWr.isv-r.PNCib.MSM1fd.BUooTd {
+    background: transparent !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+}
+
+/* Image thumbnails - no boxes, no borders */
+.rg_i,
+.Q4LuWd,
+img[data-src],
+.ivg-i img,
+.isv-r img {
+    border-radius: 0 !important;
+}
+
+/* Search result cards with subtle glass effect */
+.hlcw0c,
+.MjjYud {
+    background: rgba(10, 25, 47, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    margin: 12px 0 !important;
+}
+
+/* Knowledge panel */
+.kp-wholepage {
+    background: rgba(10, 25, 47, 0.3) !important;
+    backdrop-filter: blur(15px) !important;
+    border-radius: 12px !important;
+}
+
+/* "People also ask" boxes */
+.related-question-pair {
+    background: rgba(10, 25, 47, 0.25) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 8px !important;
+    margin: 8px 0 !important;
+}
